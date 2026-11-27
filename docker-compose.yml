@@ -1,0 +1,104 @@
+services:
+  opensearch:
+    image: phact/getrag-opensearch:latest
+    #build:
+      #context: .
+      #dockerfile: Dockerfile
+    container_name: os
+    depends_on:
+      - getrag-backend
+    environment:
+      - discovery.type=single-node
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=${OPENSEARCH_PASSWORD}
+    # Run security setup in background after OpenSearch starts
+    command: >
+      bash -c "
+        # Start OpenSearch in background
+        /usr/share/opensearch/opensearch-docker-entrypoint.sh opensearch &
+        
+        # Wait a bit for OpenSearch to start, then apply security config
+        sleep 10 && /usr/share/opensearch/setup-security.sh &
+        
+        # Wait for background processes
+        wait
+      "
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:3.0.0
+    container_name: osdash
+    depends_on:
+      - opensearch
+    environment:
+      OPENSEARCH_HOSTS: '["https://opensearch:9200"]'
+      OPENSEARCH_USERNAME: "admin"
+      OPENSEARCH_PASSWORD: ${OPENSEARCH_PASSWORD}
+    ports:
+      - "5601:5601"
+
+  getrag-backend:
+    image: phact/getrag-backend:latest
+    #build:
+      #context: .
+      #dockerfile: Dockerfile.backend
+    container_name: getrag-backend
+    depends_on:
+      - primeagent
+    environment:
+      - OPENSEARCH_HOST=opensearch
+      - PRIMEAGENT_URL=http://primeagent:7860
+      - PRIMEAGENT_PUBLIC_URL=${PRIMEAGENT_PUBLIC_URL}
+      - PRIMEAGENT_SUPERUSER=${PRIMEAGENT_SUPERUSER}
+      - PRIMEAGENT_SUPERUSER_PASSWORD=${PRIMEAGENT_SUPERUSER_PASSWORD}
+      - FLOW_ID=${FLOW_ID}
+      - OPENSEARCH_PORT=9200
+      - OPENSEARCH_USERNAME=admin
+      - OPENSEARCH_PASSWORD=${OPENSEARCH_PASSWORD}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - NVIDIA_VISIBLE_DEVICES=all
+      - GOOGLE_OAUTH_CLIENT_ID=${GOOGLE_OAUTH_CLIENT_ID}
+      - GOOGLE_OAUTH_CLIENT_SECRET=${GOOGLE_OAUTH_CLIENT_SECRET}
+      - MICROSOFT_GRAPH_OAUTH_CLIENT_ID=${MICROSOFT_GRAPH_OAUTH_CLIENT_ID}
+      - MICROSOFT_GRAPH_OAUTH_CLIENT_SECRET=${MICROSOFT_GRAPH_OAUTH_CLIENT_SECRET}
+      - WEBHOOK_BASE_URL=${WEBHOOK_BASE_URL}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+    volumes:
+      - ./documents:/app/documents:Z
+      - ./keys:/app/keys:Z
+    gpus: all
+
+  getrag-frontend:
+    image: phact/getrag-frontend:latest
+    #build:
+      #context: .
+      #dockerfile: Dockerfile.frontend
+    container_name: getrag-frontend
+    depends_on:
+      - getrag-backend
+    environment:
+      - GETRAG_BACKEND_HOST=getrag-backend
+    ports:
+      - "3000:3000"
+
+  primeagent:
+    volumes:
+      - ./flows:/app/flows:Z
+    image: phact/primeagent:responses
+    container_name: primeagent
+    ports:
+      - "7860:7860"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PRIMEAGENT_LOAD_FLOWS_PATH=/app/flows
+      - PRIMEAGENT_SECRET_KEY=${PRIMEAGENT_SECRET_KEY}
+      - JWT="dummy"
+      - GETRAG-QUERY-FILTER="{}"
+      - PRIMEAGENT_VARIABLES_TO_GET_FROM_ENVIRONMENT=JWT,GETRAG-QUERY-FILTER
+      - PRIMEAGENT_LOG_LEVEL=DEBUG
+      - PRIMEAGENT_AUTO_LOGIN=${PRIMEAGENT_AUTO_LOGIN}
+      - PRIMEAGENT_SUPERUSER=${PRIMEAGENT_SUPERUSER}
+      - PRIMEAGENT_SUPERUSER_PASSWORD=${PRIMEAGENT_SUPERUSER_PASSWORD}
