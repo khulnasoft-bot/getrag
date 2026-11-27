@@ -45,7 +45,7 @@ jobs:
         file: ./Dockerfile.backend
         platforms: ${{ matrix.platform }}
         push: ${{ github.event_name != 'pull_request' }}
-        tags: phact/getrag-backend:${{ steps.version.outputs.version }}-${{ matrix.arch-suffix }}
+        tags: khulnasoft/getrag-backend:${{ steps.version.outputs.version }}-${{ matrix.arch-suffix }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
 
@@ -96,12 +96,12 @@ jobs:
         VERSION=${{ steps.version.outputs.version }}
         
         # Backend manifest
-        docker buildx imagetools create -t phact/getrag-backend:$VERSION \
-          phact/getrag-backend:$VERSION-amd64 \
-          phact/getrag-backend:$VERSION-arm64
-        docker buildx imagetools create -t phact/getrag-backend:latest \
-          phact/getrag-backend:$VERSION-amd64 \
-          phact/getrag-backend:$VERSION-arm64
+        docker buildx imagetools create -t khulnasoft/getrag-backend:$VERSION \
+          khulnasoft/getrag-backend:$VERSION-amd64 \
+          khulnasoft/getrag-backend:$VERSION-arm64
+        docker buildx imagetools create -t khulnasoft/getrag-backend:latest \
+          khulnasoft/getrag-backend:$VERSION-amd64 \
+          khulnasoft/getrag-backend:$VERSION-arm64
           
         # Frontend manifest  
         docker buildx imagetools create -t phact/getrag-frontend:$VERSION \
