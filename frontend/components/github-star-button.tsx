@@ -12,7 +12,7 @@ interface GitHubStarButtonProps {
 }
 
 const GitHubStarButton = React.forwardRef<HTMLAnchorElement, GitHubStarButtonProps>(
-  ({ repo = "phact/getrag", className }, ref) => {
+  ({ repo = "khulnasoft/getrag", className }, ref) => {
     const { data, isLoading, error } = useGitHubStars(repo);
 
     return (

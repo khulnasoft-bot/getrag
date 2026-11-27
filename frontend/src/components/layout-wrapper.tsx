@@ -75,7 +75,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
             />
             
             {/* GitHub Star Button */}
-            {/* <GitHubStarButton repo="phact/getrag" /> */}
+            {/* <GitHubStarButton repo="khulnasoft/getrag" /> */}
 
             {/* Discord Link */}
             {/* <DiscordLink inviteCode="EqksyE2EX9" /> */}

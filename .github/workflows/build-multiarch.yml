@@ -56,7 +56,7 @@ jobs:
         file: ./Dockerfile.frontend
         platforms: ${{ matrix.platform }}
         push: ${{ github.event_name != 'pull_request' }}
-        tags: phact/getrag-frontend:${{ steps.version.outputs.version }}-${{ matrix.arch-suffix }}
+        tags: khulnasoft/getrag-frontend:${{ steps.version.outputs.version }}-${{ matrix.arch-suffix }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
 
@@ -67,7 +67,7 @@ jobs:
         file: ./Dockerfile
         platforms: ${{ matrix.platform }}
         push: ${{ github.event_name != 'pull_request' }}
-        tags: phact/getrag-opensearch:${{ steps.version.outputs.version }}-${{ matrix.arch-suffix }}
+        tags: khulnasoft/getrag-opensearch:${{ steps.version.outputs.version }}-${{ matrix.arch-suffix }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
 
@@ -104,17 +104,17 @@ jobs:
           khulnasoft/getrag-backend:$VERSION-arm64
           
         # Frontend manifest  
-        docker buildx imagetools create -t phact/getrag-frontend:$VERSION \
-          phact/getrag-frontend:$VERSION-amd64 \
-          phact/getrag-frontend:$VERSION-arm64
-        docker buildx imagetools create -t phact/getrag-frontend:latest \
-          phact/getrag-frontend:$VERSION-amd64 \
-          phact/getrag-frontend:$VERSION-arm64
+        docker buildx imagetools create -t khulnasoft/getrag-frontend:$VERSION \
+          khulnasoft/getrag-frontend:$VERSION-amd64 \
+          khulnasoft/getrag-frontend:$VERSION-arm64
+        docker buildx imagetools create -t khulnasoft/getrag-frontend:latest \
+          khulnasoft/getrag-frontend:$VERSION-amd64 \
+          khulnasoft/getrag-frontend:$VERSION-arm64
           
         # OpenSearch manifest
-        docker buildx imagetools create -t phact/getrag-opensearch:$VERSION \
-          phact/getrag-opensearch:$VERSION-amd64 \
-          phact/getrag-opensearch:$VERSION-arm64
-        docker buildx imagetools create -t phact/getrag-opensearch:latest \
-          phact/getrag-opensearch:$VERSION-amd64 \
-          phact/getrag-opensearch:$VERSION-arm64
+        docker buildx imagetools create -t khulnasoft/getrag-opensearch:$VERSION \
+          khulnasoft/getrag-opensearch:$VERSION-amd64 \
+          khulnasoft/getrag-opensearch:$VERSION-arm64
+        docker buildx imagetools create -t khulnasoft/getrag-opensearch:latest \
+          khulnasoft/getrag-opensearch:$VERSION-amd64 \
+          khulnasoft/getrag-opensearch:$VERSION-arm64

@@ -1,6 +1,6 @@
 services:
   opensearch:
-    image: phact/getrag-opensearch:latest
+    image: khulnasoft/getrag-opensearch:latest
     #build:
       #context: .
       #dockerfile: Dockerfile
@@ -72,7 +72,7 @@ services:
     gpus: all
 
   getrag-frontend:
-    image: phact/getrag-frontend:latest
+    image: khulnasoft/getrag-frontend:latest
     #build:
       #context: .
       #dockerfile: Dockerfile.frontend
@@ -87,7 +87,7 @@ services:
   primeagent:
     volumes:
       - ./flows:/app/flows:Z
-    image: phact/primeagent:responses
+    image: khulnasoft/primeagent:responses
     container_name: primeagent
     ports:
       - "7860:7860"

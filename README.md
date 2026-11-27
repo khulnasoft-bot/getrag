@@ -1,6 +1,6 @@
 ## getrag
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/phact/getrag)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/khulnasoft/getrag)
 
 ### getting started
 
