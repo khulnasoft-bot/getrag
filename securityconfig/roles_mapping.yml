@@ -1,0 +1,13 @@
+_meta:
+  type: "rolesmapping"
+  config_version: 2
+
+getrag_user_role:
+  users: []
+  hosts: []
+  backend_roles:
+    - "getrag_user"
+
+all_access:
+  users:
+    - "admin"
